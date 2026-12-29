@@ -1,0 +1,620 @@
+:root{
+  --dark:#0a3b35; --primary:#0f6e61; --soft:#e1f0ed; --pale:#f4f8f7;
+  --line:#d3dcda; --text:#14201e; --muted:#6b7673; --danger:#b91c1c; --red:#ee0f14;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--text);font-size:15px;background:#fff}
+h1,h2,h3,.brand{font-family:'Red Hat Display',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Layout */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:260px;flex-shrink:0;background:var(--dark);padding:28px 18px 18px;display:flex;flex-direction:column;gap:9px;position:sticky;top:0;height:100vh}
+.brand{color:#fff;font-size:22px;font-weight:800;margin:0 6px 20px}
+.nav{display:block;width:100%;padding:13px 16px;background:#fff;border:0;border-radius:9px;text-align:left;font-weight:600;cursor:pointer;text-decoration:none;color:var(--text)}
+.nav.active{background:var(--soft);color:var(--dark)}
+.sidebar .logout{margin-top:auto}
+main{flex:1;padding:40px 44px;min-width:0}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:28px}
+.title{display:flex;align-items:center;gap:14px}
+.title h1{font-size:34px}
+.back{font-size:30px;cursor:pointer;background:none;border:0}
+.subtitle{color:var(--muted);font-size:13px;margin-top:4px}
+.user{font-weight:600;font-size:14px;text-align:right}
+.user .btn{display:block;margin-top:12px}
+
+/* Komponen */
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;background:#fff}
+.card h3{font-size:17px;margin-bottom:16px}
+.card.tint{background:var(--pale)}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 18px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--text);white-space:nowrap}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.soft{background:var(--soft);border-color:var(--primary);color:var(--dark)}
+.btn.pink{background:#fde2e2;border-color:#e59a9a;color:var(--danger)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;justify-content:flex-end;gap:12px;margin-top:20px;flex-wrap:wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.mb{margin-bottom:16px}
+.badge{display:inline-block;padding:3px 14px;border-radius:20px;font-size:12px;font-weight:600;background:var(--soft);color:var(--dark);min-width:90px;text-align:center}
+.badge.wait{background:#fdf0c4;color:#8a5a00}
+.badge.red{background:#fde2e2;color:var(--danger)}
+.badge.done{background:var(--primary);color:#fff}
+.badge.stop{background:var(--red);color:#fff}
+.muted{color:var(--muted)}
+.note{padding:20px 24px;border:2px solid var(--line);border-radius:10px;background:var(--pale);margin-bottom:20px}
+.note.ok{background:var(--soft)}
+
+/* Tabel */
+.table-card{border:1px solid var(--line);border-radius:14px;overflow-x:auto;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+th{background:var(--pale);text-align:left;font-size:13px;padding:13px 14px}
+td{padding:12px 14px;border-top:1px solid var(--line);font-size:14px}
+tr.jadwal-diubah{background:#dcfce7}
+tr.jadwal-dibatalkan{background:#fde2e2}
+tr.click{cursor:pointer} tr.click:hover{background:var(--pale)}
+.pager{display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;gap:12px;flex-wrap:wrap;align-items:center}
+.pager button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer}
+.pager button.on{background:var(--primary);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* Form */
+label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+.req::after{content:" *";color:var(--danger)}
+input:not([type=radio]):not([type=range]):not([type=checkbox]),select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+.field{margin-bottom:14px}
+.field-hint{display:block;margin:-8px 0 14px;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.with-side{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+.session-patient-summary{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,2.1fr);gap:24px;align-items:center;margin:0 0 20px;padding:18px 22px;border:1px solid var(--line);border-radius:16px;background:var(--tint,#f3f8f7)}
+.session-patient-identity{display:flex;align-items:center;gap:16px;min-height:68px;padding-right:22px;border-right:1px solid var(--line)}
+.session-patient-identity strong{font-size:20px;line-height:1.3}
+.session-patient-avatar{display:grid;place-items:center;width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#e0eeeb;color:var(--primary);}
+.session-patient-avatar svg{width:25px;height:25px;fill:currentColor}
+.session-patient-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.session-patient-details div{display:flex;gap:8px;align-items:baseline;min-width:0}
+.session-patient-details span{flex:0 0 132px;color:var(--muted)}
+.session-patient-details b{font-weight:500;overflow-wrap:anywhere}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.slot{min-width:64px}
+.option{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-weight:500;cursor:pointer}
+.option:has(input:checked){background:var(--soft);border-color:var(--primary)}
+.close-status-options{display:flex;gap:10px;flex-wrap:wrap}
+.close-status-option{position:relative;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 18px;margin:0;background:#fff;font-weight:600;cursor:pointer}
+.close-status-option:has(input:checked){background:var(--primary);border-color:var(--primary);color:#fff}
+.close-status-option input{position:absolute;width:1px;height:1px;opacity:0}
+.close-status-option:has(input:focus-visible){outline:2px solid var(--primary);outline-offset:2px}
+input[type=radio],input[type=checkbox],input[type=range]{accent-color:var(--primary)}
+.pain{display:flex;gap:16px;align-items:center}
+.pain input{width:100%}
+.pain-box{background:var(--primary);color:#fff;border-radius:10px;padding:10px 16px;text-align:center;font-size:24px;font-weight:700;min-width:70px}
+.pain-box small{display:block;font-size:11px;font-weight:400}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+/* Form penilaian awal terapis */
+.nilai-page main{padding-top:34px}
+.nilai-page .title h1{font-size:40px}
+.nilai-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);gap:24px;align-items:start}
+.nilai-form{min-width:0}
+.nilai-pasien{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.3fr);align-items:center;gap:24px;padding:22px 26px}
+.nilai-identitas{display:flex;align-items:center;gap:18px;min-width:0}
+.nilai-identitas strong{font-size:22px}
+.nilai-avatar{width:56px;height:56px;display:grid;place-items:center;flex:0 0 56px;border-radius:50%;background:var(--soft);color:var(--primary);font-size:24px}
+.nilai-tujuan{border-left:2px solid var(--line);padding-left:24px}
+.nilai-tujuan span{display:block;font-weight:600;margin-bottom:5px}
+.nilai-tujuan p{font-size:17px;color:var(--muted)}
+.nilai-section{padding:22px 26px;margin-bottom:18px}
+.nilai-section .field{margin:0}
+.nilai-section .field label,.nilai-section>label{font-size:16px;margin-bottom:14px}
+.nilai-section input:not([type=radio]):not([type=range]){padding:14px 16px;font-size:16px}
+.nilai-hint{margin-top:10px;color:var(--muted)}
+.nilai-section .pain{gap:24px}
+.nilai-section .pain-track{flex:1;min-width:0}
+.nilai-section .pain-range{display:block;width:100%;height:6px;margin:12px 0 10px;padding:0;border:0;border-radius:999px;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--primary) 0%,var(--primary) var(--range-progress),#dfe9e6 var(--range-progress),#dfe9e6 100%);cursor:pointer}
+.nilai-section .pain-range::-webkit-slider-thumb{width:18px;height:18px;border:3px solid var(--primary);border-radius:50%;appearance:none;-webkit-appearance:none;background:#fff;box-shadow:0 1px 3px #0002}
+.nilai-section .pain-range::-moz-range-thumb{width:13px;height:13px;border:3px solid var(--primary);border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002}
+.nilai-section .pain-range:focus-visible{outline:2px solid var(--primary);outline-offset:5px}
+.nilai-section .scale{position:relative;display:block;height:29px;margin:0 9px;padding:0;font-size:12px;line-height:1.3}
+.nilai-section .scale span{position:absolute;left:var(--tick-position);top:0;display:flex;width:20px;transform:translateX(-50%);flex-direction:column;align-items:center;gap:3px;overflow:visible}
+.nilai-section .scale span:first-child{transform:none}
+.nilai-section .scale span:last-child{transform:translateX(-100%)}
+.nilai-section .scale span::before{content:"";display:block;width:2px;height:10px;background:#aab5b2}
+.nilai-section .scale span.passed::before{background:var(--primary)}
+.nilai-section .scale span.current{font-weight:700;color:var(--primary)}
+.nilai-section .scale-caption{display:block;font-size:12px;margin-top:3px}
+.nilai-section .pain-box{min-width:86px;padding:12px 18px;font-size:30px}
+.nilai-section .pain-box small{font-size:14px}
+.nilai-opsi .option{border:0;padding:10px 0;align-items:flex-start;font-size:16px}
+.nilai-opsi .option input{margin:5px 2px 0 0;flex:0 0 auto}
+.nilai-opsi .option span{display:block}
+.nilai-opsi .option small{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:4px}
+.nilai-panduan{position:sticky;top:24px;padding:28px 26px}
+.nilai-panduan h2{font-size:23px;margin-bottom:28px}
+.nilai-panduan section+section{border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
+.nilai-panduan h3{font-size:18px;margin-bottom:12px}
+.nilai-panduan p,.nilai-panduan li{color:var(--muted);font-size:15px;line-height:1.6}
+.nilai-panduan ul{padding-left:22px;margin-top:10px}
+.nilai-panduan section p+p{margin-top:14px}
+.nilai-actions{margin:8px 0 24px}
+.nilai-actions .btn{min-width:220px;padding:14px 24px;font-size:16px}
+
+/* Daftar Penilaian Awal */
+.penilaian-list-page .sidebar{display:flex;flex:0 0 260px;width:260px}
+.penilaian-list-controls{display:grid;grid-template-columns:minmax(240px,1fr) minmax(220px,1fr);gap:16px;margin-bottom:14px}
+.penilaian-list-controls .field{margin:0}
+.penilaian-list-page .table-card{margin-bottom:12px}
+.penilaian-list-page td:nth-child(5){text-align:center}
+.penilaian-list-page td:nth-child(5) .badge{width:150px}
+.nilai-pager-controls{display:flex;align-items:center;gap:10px}
+.penilaian-list-page .pager button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* Form Buat Rencana Terapi */
+.rencana-form-page .title h1{font-size:clamp(36px,2.2vw,64px)}
+.rencana-form-page .subtitle{font-size:clamp(15px,1vw,24px)}
+.rencana-form-content>.card{padding:clamp(22px,1.2vw,34px);margin-bottom:24px}
+.rencana-form-content>.card h3{font-size:clamp(20px,1.15vw,32px);margin-bottom:22px}
+.rencana-pasien-card .cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rencana-pasien-card .cols small{font-size:clamp(14px,.9vw,22px)}
+.rencana-pasien-card .cols span{font-size:clamp(16px,1.05vw,27px);font-weight:600}
+.rencana-hasil-card .info{grid-template-columns:minmax(220px,390px) minmax(0,1fr);gap:12px 20px;font-size:clamp(15px,1vw,25px)}
+.rencana-form-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);gap:24px;align-items:stretch}
+.rencana-field-card,.rencana-catatan-card{margin-bottom:0;padding:clamp(22px,1.2vw,34px)}
+.rencana-form-page .field label,.rencana-field-card>label{font-size:clamp(16px,1vw,25px);margin-bottom:12px}
+.rencana-form-page .field input,.rencana-form-page .field select,.rencana-form-page .field textarea{font-size:clamp(16px,1vw,25px);padding:14px 18px}
+.rencana-form-page .field textarea{min-height:110px}
+.rencana-jenis{margin-top:12px;gap:12px}
+.rencana-jenis .option{min-height:58px;padding:14px 18px;font-size:clamp(15px,.95vw,23px)}
+.rencana-catatan-card .field{margin:0}
+.rencana-catatan-card{display:flex}
+.rencana-catatan-card .field{display:flex;flex:1;flex-direction:column}
+.rencana-catatan-card textarea{flex:1;min-height:280px;height:auto;resize:vertical}
+.rencana-form-actions{margin:22px 0 12px;gap:16px}
+.rencana-form-actions .btn{padding:14px 22px;font-size:clamp(15px,.95vw,23px)}
+
+/* Info */
+.info{display:grid;grid-template-columns:140px 1fr;gap:9px 8px;font-size:14px}
+.info dt{color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.cols small{display:block;color:var(--muted);margin-bottom:6px}
+.hero{text-align:center;padding:36px}
+.icon{width:54px;height:54px;border-radius:50%;background:var(--soft);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px;border:1px solid currentColor}
+.icon.red{background:#fde2e2;color:var(--danger)}
+.ticket{font-size:34px;font-weight:800;background:var(--soft);padding:10px 36px;border-radius:8px}
+.menu{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.menu h2{font-size:21px;margin-bottom:4px}
+.program-page .menu .row{gap:18px}
+.program-page .menu .icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.versi-page .sidebar{width:180px;padding:18px 12px 12px;gap:6px}
+.versi-page .brand{font-size:16px;margin:0 3px 14px}
+.versi-page .nav{padding:8px 10px;border-radius:7px;font-size:11px}
+.versi-page main{padding:24px}
+.versi-page .topbar{margin-bottom:18px}
+.versi-page .title h1{font-size:24px}
+.versi-page .user{font-size:11px}
+.versi-page .card{padding:16px;border-radius:10px;margin-bottom:18px}
+.versi-page .card h3{font-size:13px;margin-bottom:18px}
+.versi-active-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px;font-size:12px}
+.versi-active-grid small{display:block;color:var(--muted);margin-bottom:8px}
+.versi-active-grid span{display:block}
+.versi-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;font-size:12px}
+.versi-detail-grid small{display:block;color:var(--muted);margin-bottom:8px}
+.versi-detail-grid span{display:block}
+.versi-page .table-card{margin:0}
+.versi-page td{font-size:12px}
+.versi-page .btn.sm{padding:6px 12px;font-size:11px}
+.progress{display:flex;gap:6px;margin-top:16px}
+.progress i{flex:1;height:8px;border:1px solid var(--line)}
+.progress i.on{background:var(--primary);border-color:var(--primary)}
+.session-count-control{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin-bottom:16px}
+.session-count-control .btn{display:grid;place-items:center;width:36px;height:40px;min-width:36px;padding:0;font-size:18px}
+.exercise{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(10,30,26,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.dialog{background:#fff;border-radius:14px;padding:24px;width:420px;max-width:100%;text-align:center;position:relative;max-height:92vh;overflow:auto}
+.dialog .x{position:absolute;right:16px;top:12px;border:0;background:none;font-size:22px;cursor:pointer}
+.dialog form{text-align:left}
+.dialog .actions{justify-content:center}
+
+/* Halaman masuk */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--dark)}
+.login .card{width:340px;text-align:center}
+.login .btn{display:block;width:100%;margin-top:10px}
+
+@media(max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static}
+  main{padding:24px 16px}
+  .with-side,.grid2{grid-template-columns:1fr}
+  .session-patient-summary{grid-template-columns:1fr;gap:14px}
+  .session-patient-identity{min-height:auto;padding:0 0 14px;border-right:0;border-bottom:1px solid var(--line)}
+  .session-patient-details span{flex-basis:120px}
+  .nilai-layout{grid-template-columns:1fr}
+  .nilai-panduan{position:static}
+  .nilai-pasien{grid-template-columns:1fr;gap:16px}
+  .nilai-tujuan{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+  .nilai-page .title h1{font-size:32px}
+  .penilaian-list-page .sidebar{width:100%;flex:0 0 auto}
+  .penilaian-list-controls{grid-template-columns:1fr;gap:12px}
+  .nilai-pager-controls{flex-wrap:wrap}
+  .rencana-form-grid{grid-template-columns:1fr}
+  .rencana-pasien-card .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rencana-hasil-card .info{grid-template-columns:130px minmax(0,1fr)}
+  .rencana-catatan-card textarea{min-height:160px;height:auto}
+  .program-page .sidebar{width:100%}
+  .program-page main{padding:24px 16px}
+  .versi-page .sidebar{width:100%}
+  .versi-page main{padding:24px 16px}
+  .versi-active-grid,.versi-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.with-side>div .card.tint .info,.with-side>div:last-child .card .info{grid-template-columns:96px 1fr}
+
+/* Slot jam */
+.btn.slot{min-width:80px;text-align:center}
+.btn.slot:disabled{opacity:1;background:var(--pale);border:1px dashed var(--line);color:var(--muted);text-decoration:line-through}
+.form-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;margin-bottom:18px}
+.form-row label{margin:0}
+.slots{gap:18px}
+.note.slim{border-width:1px;padding:12px 18px;margin:0}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}.slots{gap:8px}}
+
+
+/* Tampilan halaman Buat Janji Terapi */
+.buat-janji {
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.buat-content {
+  min-width: 0;
+}
+
+.buat-summary {
+  position: sticky;
+  top: 20px;
+}
+
+.buat-janji .card {
+  border-radius: 14px;
+}
+
+.buat-janji .seg {
+  margin-bottom: 18px;
+}
+
+.buat-janji .card {
+  padding: 18px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+}
+
+.buat-janji .field {
+  margin-bottom: 10px;
+}
+
+.buat-janji .field label {
+  font-size: 12px;
+}
+
+.buat-janji .field input,
+.buat-janji .field select {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.buat-janji .patient-info-title {
+  background: var(--pale);
+  border-bottom: 1px solid var(--line);
+  margin: -18px -18px 14px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.buat-janji .patient-info-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+
+.buat-janji .patient-info-item {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.buat-janji .patient-info-item strong {
+  font-weight: 500;
+}
+
+.buat-janji .patient-info-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.buat-janji .slots {
+  gap: 6px;
+}
+
+.buat-janji .btn.slot {
+  min-width: 54px;
+  padding: 7px 9px;
+  font-size: 12px;
+}
+
+.buat-janji .buat-summary .card {
+  padding: 16px;
+}
+
+.buat-janji .buat-summary > .btn,
+.buat-janji .buat-cancel {
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.patient-info {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--pale);
+}
+
+.patient-info[hidden] {
+  display: none !important;
+}
+
+.patient-info-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.patient-info-heading h3 {
+  margin: 5px 0 0;
+}
+
+.patient-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.patient-check {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.patient-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.patient-detail small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.patient-detail p {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.buat-summary .card {
+  margin-bottom: 14px;
+}
+
+.buat-summary #hint {
+  line-height: 1.5;
+}
+
+.buat-cancel {
+  display: block;
+}
+
+/* Tampilan antrean resepsionis */
+.antrean-page main {
+  padding: 32px 40px;
+}
+
+.antrean-page .topbar {
+  margin-bottom: 18px;
+}
+
+.antrean-page .title h1 {
+  font-size: 26px;
+}
+
+.antrean-page .subtitle {
+  font-size: 12px;
+}
+
+.antrean-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 12px;
+}
+
+.antrean-controls .field {
+  margin-bottom: 10px;
+}
+
+.antrean-filters {
+  margin-bottom: 12px;
+}
+
+.antrean-page .table-card {
+  margin-bottom: 0;
+}
+
+.antrean-page th,
+.antrean-page td {
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.antrean-page th.antrean-status-cell,
+.antrean-page td.antrean-status-cell {
+  text-align: center;
+}
+
+.antrean-page .antrean-status-cell .badge {
+  display: inline-flex;
+  width: 140px;
+  min-width: 140px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  box-sizing: border-box;
+}
+
+.antrean-page .pager {
+  font-size: 11px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .buat-janji {
+    grid-template-columns: 1fr;
+  }
+
+  .buat-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .patient-details {
+    grid-template-columns: 1fr;
+  }
+
+  .buat-janji .patient-info-body,
+  .buat-janji .patient-info-item {
+    grid-template-columns: 1fr;
+  }
+
+  .antrean-page main {
+    padding: 24px 16px;
+  }
+
+  .antrean-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+.progress-overview{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:20px;align-items:stretch}
+.progress-overview>.card{min-width:0}
+.progress-overview-summary p{margin-top:16px;line-height:1.55;color:var(--text)}
+.session-progress-chart{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.session-progress-chart line{stroke:var(--line);stroke-width:1}
+.session-progress-chart text{fill:var(--muted);font:12px system-ui,sans-serif;text-anchor:middle}
+.session-progress-chart .pain-before-line,.session-progress-chart .pain-after-line{fill:none;stroke:var(--primary);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.session-progress-chart .pain-after-line{stroke:#526b66}
+.session-progress-chart .pain-before-dot{fill:var(--primary)}
+.session-progress-chart .pain-after-dot{fill:#fff;stroke:#526b66;stroke-width:3}
+.session-progress-chart .chart-session-label{fill:var(--text);font-weight:700}
+.session-chart-legend{display:flex;justify-content:flex-end;gap:22px;margin:4px 8px 0;color:var(--muted);font-size:13px}
+.session-chart-legend span{display:flex;align-items:center;gap:8px}
+.session-chart-legend i{width:12px;height:12px;border-radius:50%;background:var(--primary)}
+.session-chart-legend i.after{background:#fff;border:2px solid #526b66}
+.progress-session-layout{display:grid;grid-template-columns:minmax(220px,.55fr) minmax(0,2fr);gap:20px;align-items:stretch;margin-top:20px}
+.progress-session-list h3,.progress-session-detail h3{margin-bottom:18px}
+.progress-session-button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin:0 0 10px;padding:14px 42px 14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;cursor:pointer}
+.progress-session-button b{font-size:16px}
+.progress-session-button span{color:var(--muted)}
+.progress-session-button i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;font-style:normal}
+.progress-session-button.active{border-color:var(--primary);background:var(--primary);color:#fff}
+.progress-session-button.active span{color:#e1f0ed}
+.progress-session-meta{display:grid;grid-template-columns:1fr 1.5fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.progress-session-meta>div{display:flex;flex-direction:column;gap:4px}
+.progress-session-meta>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.progress-session-meta span{color:var(--muted)}
+.progress-pain-comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--pale)}
+.progress-pain-comparison>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.progress-pain-comparison>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.progress-pain-comparison b{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.progress-note,.progress-homework{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:12px}
+.progress-note p,.progress-homework p{margin-top:8px;color:var(--muted);line-height:1.5}
+.progress-homework>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.progress-homework>div:last-child{border-bottom:0}
+.progress-homework small{color:var(--muted);white-space:nowrap}
+.catat-session-layout{display:grid;grid-template-columns:minmax(0,2.8fr) minmax(300px,1fr);gap:20px;align-items:start}
+.catat-session-main,.catat-session-sidebar{min-width:0}
+.catat-session-sidebar{position:sticky;top:20px}
+.session-history-card{padding:16px 22px}
+.session-history-card .row{margin:0}
+.session-history-title,.session-form-title{display:flex;align-items:center;gap:12px;margin:0!important;font-size:20px!important}
+.session-history-title span,.session-form-title span{color:var(--primary);font-size:24px}
+.session-form-title{margin-bottom:22px!important}
+.session-pain-row{align-items:stretch;gap:16px;margin:4px 0 18px}
+.session-pre-note,.session-post-pain{height:100%;margin-bottom:0}
+.session-pre-note h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.session-pre-note .badge{font-size:11px}
+.pre-pain-score{display:flex;justify-content:space-between;gap:12px;margin:18px 0}
+.pre-pain-score b{font-size:20px}
+.session-pre-note>p{margin-top:9px;line-height:1.45}
+.session-post-pain>label{display:block;margin-bottom:18px;font-weight:700}
+.session-post-pain .pain{align-items:flex-start}
+.session-post-pain .pain-track{min-width:0;flex:1}
+.session-post-pain .pain-box{margin-top:0}
+.session-post-pain .pain-range{display:block;width:100%;height:6px;margin:12px 0 10px;padding:0;border:0;border-radius:999px;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--primary) 0%,var(--primary) var(--range-progress),#dfe9e6 var(--range-progress),#dfe9e6 100%);cursor:pointer}
+.session-post-pain .pain-range::-webkit-slider-thumb{width:18px;height:18px;border:3px solid var(--primary);border-radius:50%;appearance:none;-webkit-appearance:none;background:#fff;box-shadow:0 1px 3px #0002}
+.session-post-pain .pain-range::-moz-range-thumb{width:13px;height:13px;border:3px solid var(--primary);border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002}
+.session-post-pain .pain-range:focus-visible{outline:2px solid var(--primary);outline-offset:5px}
+.session-post-pain .scale{position:relative;display:block;height:29px;margin:0 9px;padding:0;font-size:12px;line-height:1.3}
+.session-post-pain .scale span{position:absolute;left:var(--tick-position);top:0;display:flex;width:20px;transform:translateX(-50%);flex-direction:column;align-items:center;gap:3px;overflow:visible}
+.session-post-pain .scale span:first-child{transform:none}
+.session-post-pain .scale span:last-child{transform:translateX(-100%)}
+.session-post-pain .scale span::before{content:"";display:block;width:2px;height:10px;background:#aab5b2}
+.session-post-pain .scale span.passed::before{background:var(--primary)}
+.session-post-pain .scale span.current{font-weight:700;color:var(--primary)}
+.session-post-pain .scale-caption{display:none}
+.pain-endpoints{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:13px}
+.session-progress-note .field label{display:none}
+.session-progress-note .field{margin:12px 0 0}
+.session-progress-note{margin:0 0 18px}
+.session-homework>.row{margin-bottom:14px}
+.session-homework>.row h3{margin:0}
+.session-form-actions{justify-content:flex-end;margin-top:20px}
+.catat-session-sidebar .card p{line-height:1.5;color:var(--muted)}
+.catat-session-sidebar .card ul{padding-left:22px;margin-top:14px;color:var(--muted);line-height:1.8}
+#modal .dialog:has(#fLatihan){width:min(760px,calc(100vw - 32px));padding:30px;text-align:left}
+#fLatihan .field textarea{min-height:110px}
+#fLatihan>.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+#fLatihan>.row>.field{min-width:0}
+#fLatihan .actions{justify-content:flex-end}
+@media (max-width: 1100px){.progress-overview{grid-template-columns:1fr}.progress-session-layout{grid-template-columns:1fr}}
+@media (max-width: 700px){.progress-session-meta,.progress-pain-comparison{grid-template-columns:1fr}.progress-session-meta>div+div,.progress-pain-comparison>div+div{padding-left:0;border-left:0}.progress-homework>div{align-items:flex-start;flex-direction:column}.session-patient-details{grid-template-columns:1fr}}
+@media (max-width: 1100px){.catat-session-layout{grid-template-columns:1fr}.catat-session-sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.catat-session-sidebar .card{margin:0}}
+@media (max-width: 700px){.catat-session-sidebar{grid-template-columns:1fr}.session-pain-row{grid-template-columns:1fr}.session-history-card .row{align-items:flex-start;flex-direction:column;gap:12px}.session-history-card .row>.btn{align-self:flex-start}}
+@media (max-width: 560px){#modal .dialog:has(#fLatihan){padding:22px}#fLatihan>.row{grid-template-columns:1fr}}

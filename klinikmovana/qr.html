@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pengaturan QR HP - Klinik Movana</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0A564D;--teal-d:#08453E;--mint:#CEF0E9;--cream:#F6EBD8;--cream-tx:#5B4B30;--bg:#F0F4F3;--line:#CBD5D3;--ink:#141D1B;--sub:#4A5553;--red:#B91C1C}
+*{box-sizing:border-box}
+body{margin:0;font:14px/20px 'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:24px 16px;display:flex;justify-content:center;align-items:flex-start}
+.wrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:16px}
+.top{background:linear-gradient(135deg,#0E7366 0%,#094D45 100%);color:#fff;padding:18px 22px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 8px 20px rgba(9,77,69,.14)}
+.top h1{font-family:'Red Hat Text',system-ui,sans-serif;font-size:20px;margin:0}
+.top p{margin:2px 0 0;font-size:12px;color:rgba(255,255,255,.8)}
+.back{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 14px;font:600 13px 'Instrument Sans',system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.back:hover{background:rgba(255,255,255,.24)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h2{font-family:'Red Hat Text',system-ui,sans-serif;font-size:16px;margin:0}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--ink)}
+input,select{font:400 14px/20px 'Instrument Sans',system-ui,sans-serif;border:1px solid #BFCAC7;border-radius:10px;padding:10px 12px;color:var(--ink);background:#fff;width:100%}
+input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+.notice{background:var(--cream);color:var(--cream-tx);border-radius:10px;padding:11px 13px;font-size:12px;line-height:17px}
+.err{color:var(--red);font-size:12px;font-weight:500;display:none}
+.urlbox{background:#F4F8F7;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;word-break:break-all;color:var(--teal);font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button,a.btn{font:600 13px 'Instrument Sans',system-ui,sans-serif;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid var(--teal);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.pri{background:var(--teal);color:#fff}
+.pri:hover{background:var(--teal-d)}
+.out{background:#fff;color:var(--teal)}
+.out:hover{background:#F4FBF9}
+.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+canvas{max-width:100%;height:auto;border:1px solid #E1E8E6;border-radius:16px;background:#fff}
+.hint{font-size:12px;color:var(--sub);margin:0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0B3B35;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:50}
+code{background:#EEF3F2;padding:1px 5px;border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div>
+   <h1>QR Code Akses HP</h1>
+   <p>Atur IP Wi-Fi laptop &amp; halaman tujuan tanpa perlu buat ulang manual</p>
+  </div>
+  <a href="index.html" class="back">← Halaman Masuk</a>
+ </header>
+
+ <div class="grid">
+  <section class="card">
+   <h2>Pengaturan Alamat</h2>
+   <div class="row2">
+    <label>IP Wi-Fi Laptop
+     <input id="ip" type="text" placeholder="192.168.89.56" autocomplete="off">
+    </label>
+    <label>Port
+     <input id="port" type="number" min="1" max="65535" placeholder="8000">
+    </label>
+   </div>
+   <label>Halaman Tujuan
+    <select id="preset">
+     <option value="/pages/pasien/janji.html">Portal Pasien — Janji Temu</option>
+     <option value="/pages/pasien/rencana-terapi.html">Portal Pasien — Rencana Terapi</option>
+     <option value="/pages/pasien/progress.html">Portal Pasien — Progress &amp; Latihan</option>
+     <option value="/index.html">Halaman Masuk (Pilih Peran)</option>
+     <option value="custom">Path Kustom...</option>
+    </select>
+   </label>
+   <label id="customWrap" style="display:none">Path Kustom
+    <input id="customPath" type="text" placeholder="/pages/pasien/janji.html" autocomplete="off">
+   </label>
+   <div class="err" id="err"></div>
+   <div>
+    <div class="hint" style="margin-bottom:5px;font-weight:600">URL yang di-encode ke QR:</div>
+    <div class="urlbox" id="urlText"></div>
+   </div>
+   <div class="btns">
+    <button type="button" class="pri" id="btnSave">Simpan &amp; Buat QR</button>
+    <button type="button" class="out" id="btnCopy">Salin Link</button>
+    <a class="btn out" id="btnOpen" target="_blank" rel="noopener">Buka Link</a>
+   </div>
+   <div class="notice">
+    <b>Cara cek IP terbaru di Windows:</b><br>
+    Buka Command Prompt / PowerShell, ketik <code>ipconfig</code>, lalu salin angka <b>IPv4 Address</b> di bagian <b>Wi-Fi</b> ke kolom di atas. Pastikan HP dan laptop terhubung ke Wi-Fi yang sama.
+   </div>
+  </section>
+
+  <section class="card qr-wrap">
+   <h2 style="align-self:flex-start">Hasil QR Code</h2>
+   <canvas id="qrCanvas" width="360" height="400"></canvas>
+   <p class="hint">Arahkan kamera HP ke QR di atas untuk membuka halaman langsung.</p>
+   <button type="button" class="pri" id="btnDl" style="width:100%">Unduh Gambar QR (PNG)</button>
+  </section>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+// === Pure JS ISO/IEC 18004 QR Code Generator (Version 4-L & 5-L, Byte mode, 100% offline) ===
+const EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+(()=>{let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d}for(let i=255;i<512;i++)EXP[i]=EXP[i-255]})();
+const gfMul=(a,b)=>(!a||!b)?0:EXP[LOG[a]+LOG[b]];
+function rsGen(deg){let g=[1];for(let i=0;i<deg;i++){const ng=new Array(g.length+1).fill(0);for(let j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=gfMul(g[j],EXP[i])}g=ng}return g}
+function rsEnc(data,ecLen){const gen=rsGen(ecLen),msg=data.concat(new Array(ecLen).fill(0));for(let i=0;i<data.length;i++){const c=msg[i];if(c)for(let j=1;j<gen.length;j++)msg[i+j]^=gfMul(gen[j],c)}return msg.slice(data.length)}
+function fmtBits(ecBits,mask){const d=(ecBits<<3)|mask;let r=d<<10;for(let i=14;i>=10;i--)if((r>>i)&1)r^=0x537<<(i-10);return((d<<10)|r)^0x5412}
+
+function makeQR(text){
+ const payload=new TextEncoder().encode(text);
+ let spec;
+ if(payload.length<=78)spec={size:33,dataCap:80,ecLen:20,align:26,totalBits:807};
+ else if(payload.length<=106)spec={size:37,dataCap:108,ecLen:26,align:30,totalBits:1079};
+ else throw new Error('URL terlalu panjang (maksimal 106 karakter).');
+ const {size,dataCap,ecLen,align,totalBits}=spec;
+
+ const bits=[];
+ const push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>i)&1)};
+ push(0b0100,4);
+ push(payload.length,8);
+ for(const b of payload)push(b,8);
+ push(0,Math.min(4,dataCap*8-bits.length));
+ while(bits.length%8)bits.push(0);
+ const cw=[];
+ for(let i=0;i<bits.length;i+=8){let b=0;for(let k=0;k<8;k++)b=(b<<1)|bits[i+k];cw.push(b)}
+ for(let i=0;cw.length<dataCap;i++)cw.push(i%2?0x11:0xec);
+ const allCw=cw.concat(rsEnc(cw,ecLen));
+ const stream=[];
+ for(const b of allCw)for(let i=7;i>=0;i--)stream.push((b>>i)&1);
+ while(stream.length<totalBits)stream.push(0);
+
+ const grid=Array.from({length:size},()=>new Array(size).fill(0));
+ const func=Array.from({length:size},()=>new Array(size).fill(false));
+ const setF=(r,c,v)=>{if(r>=0&&r<size&&c>=0&&c<size){grid[r][c]=v?1:0;func[r][c]=true}};
+ const finder=(r0,c0)=>{for(let dr=-1;dr<=7;dr++)for(let dc=-1;dc<=7;dc++){const inO=dr>=0&&dr<=6&&dc>=0&&dc<=6;const d=inO&&(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4));setF(r0+dr,c0+dc,d)}};
+ finder(0,0);finder(0,size-7);finder(size-7,0);
+ for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++)setF(align+dr,align+dc,Math.max(Math.abs(dr),Math.abs(dc))!==1);
+ for(let i=8;i<size-8;i++){setF(6,i,i%2===0);setF(i,6,i%2===0)}
+ setF(size-8,8,true);
+ for(let i=0;i<9;i++){if(!func[8][i])setF(8,i,false);if(!func[i][8])setF(i,8,false)}
+ for(let i=0;i<8;i++){if(!func[8][size-1-i])setF(8,size-1-i,false);if(!func[size-1-i][8])setF(size-1-i,8,false)}
+
+ let bi=0,up=true,c=size-1;
+ while(c>0){if(c===6)c--;for(let k=0;k<size;k++){const r=up?size-1-k:k;for(const dc of [0,-1]){const cc=c+dc;if(!func[r][cc]){grid[r][cc]=stream[bi++]||0}}}up=!up;c-=2}
+
+ const masks=[
+  (r,c)=>(r+c)%2===0,(r,c)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,
+  (r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>(r*c)%2+(r*c)%3===0,
+  (r,c)=>((r*c)%2+(r*c)%3)%2===0,(r,c)=>((r+c)%2+(r*c)%3)%2===0
+ ];
+ const c1=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+ const c2=[[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+
+ const score=m=>{
+  let s=0;
+  for(let r=0;r<size;r++){let run=1;for(let cc=1;cc<size;cc++){if(m[r][cc]===m[r][cc-1])run++;else{if(run>=5)s+=run-2;run=1}}if(run>=5)s+=run-2}
+  for(let cc=0;cc<size;cc++){let run=1;for(let r=1;r<size;r++){if(m[r][cc]===m[r-1][cc])run++;else{if(run>=5)s+=run-2;run=1}}if(run>=5)s+=run-2}
+  for(let r=0;r<size-1;r++)for(let cc=0;cc<size-1;cc++){const v=m[r][cc];if(v===m[r][cc+1]&&v===m[r+1][cc]&&v===m[r+1][cc+1])s+=3}
+  let dark=0;for(const row of m)for(const v of row)dark+=v;
+  s+=Math.floor(Math.abs(dark*100/(size*size)-50)/5)*10;
+  return s;
+ };
+
+ let best=null,bestS=1e9;
+ for(let mi=0;mi<masks.length;mi++){
+  const m=grid.map(row=>row.slice());
+  for(let r=0;r<size;r++)for(let cc=0;cc<size;cc++)if(!func[r][cc]&&masks[mi](r,cc))m[r][cc]^=1;
+  const fb=fmtBits(0b01,mi);
+  for(let i=0;i<15;i++){const bit=(fb>>(14-i))&1;m[c1[i][0]][c1[i][1]]=bit;m[c2[i][0]][c2[i][1]]=bit}
+  const sc=score(m);
+  if(sc<bestS){bestS=sc;best=m}
+ }
+ return best;
+}
+
+// === UI State & Persistence ===
+const KEY='movana_qr_cfg';
+const $=id=>document.getElementById(id);
+const toast=msg=>{const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2400)};
+const defIp=(/^\d+\.\d+\.\d+\.\d+$/.test(location.hostname)&&location.hostname!=='127.0.0.1')?location.hostname:'192.168.89.56';
+let cfg={ip:defIp,port:location.port||'8000',preset:'/pages/pasien/janji.html',customPath:'/pages/pasien/janji.html'};
+try{cfg={...cfg,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+
+$('ip').value=cfg.ip;
+$('port').value=cfg.port;
+$('preset').value=cfg.preset;
+$('customPath').value=cfg.customPath;
+
+function getPath(){
+ if($('preset').value==='custom'){
+  let p=$('customPath').value.trim()||'/';
+  return p.startsWith('/')?p:'/'+p;
+ }
+ return $('preset').value;
+}
+function getUrl(){
+ const ip=$('ip').value.trim();
+ const port=$('port').value.trim();
+ return `http://${ip}${port?':'+port:''}${getPath()}`;
+}
+function drawQR(){
+ $('customWrap').style.display=$('preset').value==='custom'?'flex':'none';
+ const url=getUrl();
+ $('urlText').textContent=url;
+ $('btnOpen').href=url;
+ const err=$('err');
+ if(!$('ip').value.trim()){err.textContent='IP Wi-Fi laptop wajib diisi.';err.style.display='block';return}
+ try{
+  const mat=makeQR(url);
+  err.style.display='none';
+  const cv=$('qrCanvas'),ctx=cv.getContext('2d');
+  const n=mat.length,scale=Math.floor(280/n),quiet=4;
+  const qrPx=(n+quiet*2)*scale;
+  const padX=28,padTop=26,padBot=62;
+  cv.width=qrPx+padX*2;
+  cv.height=qrPx+padTop+padBot;
+  ctx.fillStyle='#FFFFFF';
+  ctx.fillRect(0,0,cv.width,cv.height);
+  const ox=padX+quiet*scale,oy=padTop+quiet*scale;
+  ctx.fillStyle='#0B3B35';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(mat[r][c])ctx.fillRect(ox+c*scale,oy+r*scale,scale,scale);
+  ctx.textAlign='center';
+  ctx.fillStyle='#0B3B35';
+  ctx.font='700 15px "Instrument Sans",system-ui,sans-serif';
+  ctx.fillText('Klinik Movana — Portal HP',cv.width/2,padTop+qrPx+22);
+  ctx.fillStyle='#4A5553';
+  ctx.font='400 11px "Instrument Sans",system-ui,sans-serif';
+  ctx.fillText(url.length>46?url.slice(0,45)+'…':url,cv.width/2,padTop+qrPx+42);
+ }catch(e){
+  err.textContent=e.message;
+  err.style.display='block';
+ }
+}
+function saveCfg(){
+ cfg={ip:$('ip').value.trim(),port:$('port').value.trim(),preset:$('preset').value,customPath:$('customPath').value.trim()};
+ try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}
+ drawQR();
+}
+['ip','port','preset','customPath'].forEach(id=>$(id).addEventListener('input',saveCfg));
+$('preset').addEventListener('change',saveCfg);
+$('btnSave').onclick=()=>{saveCfg();toast('IP tersimpan & QR diperbarui')};
+$('btnCopy').onclick=async()=>{
+ const url=getUrl();
+ try{await navigator.clipboard.writeText(url);toast('Link disalin!')}
+ catch(e){toast('Salin manual: '+url)}
+};
+$('btnDl').onclick=()=>{
+ const a=document.createElement('a');
+ a.download='qr-klinik-movana.png';
+ a.href=$('qrCanvas').toDataURL('image/png');
+ a.click();
+ toast('Gambar QR diunduh');
+};
+drawQR();
+</script>
+</body>
+</html>
